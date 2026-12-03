@@ -33,4 +33,20 @@ public class OrgActiveTimestampsTest extends OrgTestParser {
         Assert.assertEquals("<2018-01-16 Tue>", timestamps.get(1).toString());
         Assert.assertEquals("<2018-01-17 Wed>", timestamps.get(2).toString());
     }
+
+    @Test
+    public void testTimestampsInFixedWidthLinesAreIgnored() {
+        String str =
+                ": <2018-01-15 Mon>\n" +
+                "  : Scheduled: <2018-01-16 Tue>\n" +
+                ":\n" +
+                "Time: <2018-01-17 Wed>\n" +
+                ":<2018-01-18 Thu>\n";
+
+        List<OrgRange> timestamps = OrgActiveTimestamps.parse(str);
+
+        Assert.assertEquals(2, timestamps.size());
+        Assert.assertEquals("<2018-01-17 Wed>", timestamps.get(0).toString());
+        Assert.assertEquals("<2018-01-18 Thu>", timestamps.get(1).toString());
+    }
 }
